@@ -52,6 +52,42 @@ server/index.ts              Thin API process bootstrap
 
 Keep business rules in `src/server/domain`, orchestration in `src/server/application`, and transport concerns in `src/server/http`. Next route files should remain thin and delegate to client feature modules.
 
+### System architecture
+
+```mermaid
+flowchart TB
+    OWNER[Hotel Owner<br/>Chat / Voice Input]
+    ADMIN[Roomnexa Admin<br/>Review / Approval]
+
+    FRONTEND[Next.js Frontend<br/>Owner + Admin UI<br/>Port 3000]
+    API[Express API<br/>Authentication · Validation · Audit<br/>Port 3001]
+
+    DB[(PostgreSQL<br/>Durable Project State)]
+    GROQ[Groq API<br/>LLM Extraction · Voice · TTS]
+    RAG[(Knowledge Base<br/>RAG Context)]
+
+    HANDOFF[Approved JSON Handoff<br/>Human-reviewed setup]
+
+    OWNER -->|HTTPS| FRONTEND
+    ADMIN -->|HTTPS| FRONTEND
+    FRONTEND -->|/api requests| API
+    API -->|Persist projects,<br/>messages, memory, audit events| DB
+    API -->|Structured extraction<br/>and voice services| GROQ
+    API -->|Retrieve onboarding<br/>guidance| RAG
+    DB -->|Approved configuration| HANDOFF
+    API -->|Validate and approve| HANDOFF
+
+    classDef user fill:#e8fffb,stroke:#13bfa8,color:#073b3a;
+    classDef app fill:#e9f4ff,stroke:#4299e1,color:#12304a;
+    classDef data fill:#fff7df,stroke:#d69e2e,color:#604214;
+    classDef output fill:#e9fff0,stroke:#38a169,color:#174b2b;
+
+    class OWNER,ADMIN user;
+    class FRONTEND,API,GROQ app;
+    class DB,RAG data;
+    class HANDOFF output;
+```
+
 The JSON database is intentionally a local development adapter. In production, set `DATABASE_URL` to use the PostgreSQL adapter. The API creates its small state table automatically on startup; use managed PostgreSQL, backups, TLS, and a restricted database user in deployment.
 
 Production checklist:
