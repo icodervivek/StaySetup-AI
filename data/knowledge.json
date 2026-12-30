@@ -1,0 +1,6 @@
+[
+  { "id": "onboarding-fields", "title": "Onboarding fields", "content": "Roomnexa onboarding captures property identity, city, total rooms, room categories, nightly rates, check-in and checkout times, facilities, documents, and operating notes.", "tags": ["property", "rooms", "rates", "policies", "facilities"] },
+  { "id": "room-categories", "title": "Room category guidance", "content": "Room categories should include a readable category name and a positive quantity. Category quantities should add up to the property's total rooms before review approval.", "tags": ["room", "category", "quantity", "validation"] },
+  { "id": "facility-meaning", "title": "Facility meaning", "content": "Restaurant includes dining or breakfast service. Banquet includes event, function, conference, or wedding halls. Inventory refers to stock and supplies management. Negative answers mark the facility as not applicable.", "tags": ["restaurant", "banquet", "inventory", "facility"] },
+  { "id": "review-boundary", "title": "Review and handoff boundary", "content": "AI suggestions are drafts. A reviewer must approve the validated configuration before a JSON handoff is generated. The onboarding system never writes to a PMS without an authorized integration contract.", "tags": ["review", "approval", "handoff", "pms"] }
+]
